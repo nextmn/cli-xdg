@@ -119,6 +119,9 @@ func ParseFile(file io.Reader) (OsRelease, error) {
 			return OsRelease{}, err
 		}
 	}
+	if err := scanner.Err(); err != nil {
+		return OsRelease{}, errors.Join(ErrCannotParseFile, err)
+	}
 	if osRelease.Id == "" {
 		osRelease.Id = "linux"
 	}
